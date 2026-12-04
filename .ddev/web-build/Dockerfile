@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 ARG BASE_IMAGE
 FROM $BASE_IMAGE
 
 ENV EXTENSION_KEY "nr_passkeys_fe"
 ENV DDEV_SITENAME "nr-passkeys-fe"
-ENV GITHUB_URL "https://github.com/netresearch/t3x-nr-passkeys-fe"
+ENV GITHUB_URL "https://github.com/lufox-digital/t3x-nr-passkeys-fe"
 
 # Install PCOV for fast code coverage
 RUN apt-get update && apt-get install -y php${PHP_VERSION}-pcov && rm -rf /var/lib/apt/lists/*
 
-# Remove default Apache index.html and create Netresearch-branded landing page
+# Remove default Apache index.html and create Lufox-branded landing page
 RUN rm -f /var/www/html/index.html
 RUN cat > /var/www/html/index.php << 'PHPEOF'
 <?php
@@ -20,7 +20,7 @@ $gitInfo = file_exists($gitInfoFile) ? json_decode(file_get_contents($gitInfoFil
 $gitBranch = $gitInfo['branch'] ?? 'unknown';
 $gitCommit = $gitInfo['commit'] ?? 'unknown';
 $prNumber = isset($gitInfo['pr']) && $gitInfo['pr'] !== 'unknown' ? $gitInfo['pr'] : null;
-$githubUrl = 'https://github.com/netresearch/t3x-nr-passkeys-fe';
+$githubUrl = 'https://github.com/lufox-digital/t3x-nr-passkeys-fe';
 $branchUrl = $githubUrl && $gitBranch !== 'unknown' ? $githubUrl . '/tree/' . urlencode($gitBranch) : null;
 $prUrl = $githubUrl && $prNumber ? $githubUrl . '/pull/' . $prNumber : null;
 ?>
@@ -125,7 +125,7 @@ $prUrl = $githubUrl && $prNumber ? $githubUrl . '/pull/' . $prNumber : null;
         </div>
     </div>
     <div class="footer">
-        <a href="https://www.netresearch.de/">Netresearch DTT GmbH</a>
+        <a href="https://www.lufox.de/">Lufox Digital GmbH</a>
     </div>
 </body>
 </html>

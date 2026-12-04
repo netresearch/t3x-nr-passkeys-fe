@@ -5,7 +5,7 @@
  * state, and URL validation. Loaded before module-specific scripts via
  * f:asset.script in Fluid templates.
  *
- * Copyright (c) 2025-2026 Netresearch DTT GmbH
+ * Copyright (c) 2025-2026 Lufox Digital GmbH
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 (function () {

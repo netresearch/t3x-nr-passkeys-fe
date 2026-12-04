@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Copyright (c) 2025-2026 Netresearch DTT GmbH
+ * Copyright (c) 2025-2026 Lufox Digital GmbH
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
@@ -13,7 +13,7 @@ $createConfig = require __DIR__ . '/../.Build/vendor/netresearch/typo3-ci-workfl
 // repository root, with the header that 119 of the 125 PHP files carry. The
 // extra rules are the repository's own that are stricter than the shared set.
 return $createConfig(
-    "Copyright (c) 2025-2026 Netresearch DTT GmbH\nSPDX-License-Identifier: GPL-2.0-or-later",
+    "Copyright (c) 2025-2026 Lufox Digital GmbH\nSPDX-License-Identifier: GPL-2.0-or-later",
     __DIR__ . '/..',
     [
         // The shared set has no risky PER-CS rules:

@@ -6,7 +6,7 @@
  * Usage: php fix-felogin-flexform.php <db_name>
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 
 $dbName = $argv[1] ?? 'v13';

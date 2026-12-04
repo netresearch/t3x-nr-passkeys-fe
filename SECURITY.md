@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Security Policy
 
 ## Reporting a Vulnerability
@@ -10,7 +10,7 @@ responsibly.
 **Do NOT open a public GitHub issue for security vulnerabilities.**
 
 Report it through GitHub's private vulnerability reporting instead:
-[Report a vulnerability](https://github.com/netresearch/t3x-nr-passkeys-fe/security/advisories/new).
+[Report a vulnerability](https://github.com/lufox-digital/t3x-nr-passkeys-fe/security/advisories/new).
 The report is visible only to you, the repository admins, the organisation owners, the organisation's security managers and anyone they add to the report.
 
 ## What to Include
@@ -44,7 +44,7 @@ to an older release line.
 - **Upgrading:** the [changelog](Documentation/Changelog/Index.rst) lists the
   breaking changes of each release with the upgrade step they need.
 - **Getting support:** questions and bug reports go to the
-  [issue tracker](https://github.com/netresearch/t3x-nr-passkeys-fe/issues);
+  [issue tracker](https://github.com/lufox-digital/t3x-nr-passkeys-fe/issues);
   vulnerabilities are reported privately as described above.
 
 The table is updated by the release commit of every major release;

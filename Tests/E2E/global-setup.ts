@@ -22,7 +22,7 @@ import { target } from './instance-address';
  * pointed at: this runs in Node, where the browser's host-resolver rule does
  * not apply and the alias resolves elsewhere or not at all.
  *
- * Copyright (c) 2025-2026 Netresearch DTT GmbH
+ * Copyright (c) 2025-2026 Lufox Digital GmbH
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
