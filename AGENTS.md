@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- FOR AI AGENTS - Human readability is a side effect, not a goal -->
 <!-- Managed by agent: keep sections and order; edit content, not structure -->
 <!-- Last updated: 2026-08-19 | Last verified: 2026-08-19 -->
@@ -10,7 +10,7 @@
 
 ## Project Overview
 
-Call every Netresearch-owned reusable GitHub Actions workflow at `@main`. Never pin it to a commit SHA or version tag, vendor a frozen copy, or add a check that enforces a pin. This applies to nested calls as well.
+Call every Lufox-owned reusable GitHub Actions workflow at `@main`. Never pin it to a commit SHA or version tag, vendor a frozen copy, or add a check that enforces a pin. This applies to nested calls as well.
 
 **nr_passkeys_fe** -- TYPO3 extension for passwordless **frontend** authentication via WebAuthn/FIDO2
 Passkeys. Supports TouchID, FaceID, YubiKey, Windows Hello for frontend users (``fe_users``).
@@ -23,7 +23,7 @@ ceremonies, challenge service, rate limiter). See ADR-001. Version: see `ext_emc
 
 | Key | Value |
 |-----|-------|
-| Vendor | Netresearch DTT GmbH |
+| Vendor | Lufox Digital GmbH |
 | Composer | `netresearch/nr-passkeys-fe` |
 | Extension key | `nr_passkeys_fe` |
 | Namespace | `Netresearch\NrPasskeysFe` |

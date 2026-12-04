@@ -17,7 +17,7 @@
  *   variable turns the rewrite on, so a run pointed at a foreign instance
  *   through TYPO3_BASE_URL keeps its own host.
  *
- * Copyright (c) 2025-2026 Netresearch DTT GmbH
+ * Copyright (c) 2025-2026 Lufox Digital GmbH
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 

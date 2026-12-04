@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- Managed by agent: keep sections and order; edit content, not structure. Last updated: 2026-08-19 -->
 
 # AGENTS.md — .ddev
@@ -7,7 +7,7 @@
 <!-- AGENTS-GENERATED:START overview -->
 ## Overview
 
-Call every Netresearch-owned reusable GitHub Actions workflow at `@main`. Never pin it to a commit SHA or version tag, vendor a frozen copy, or add a check that enforces a pin. This applies to nested calls as well.
+Call every Lufox-owned reusable GitHub Actions workflow at `@main`. Never pin it to a commit SHA or version tag, vendor a frozen copy, or add a check that enforces a pin. This applies to nested calls as well.
 
 DDEV local development environment for **EXT:nr_passkeys_fe** (TYPO3 frontend passkey authentication).
 Supports TYPO3 v13.4 LTS and v14.x. Requires the sibling BE extension (`t3x-nr-passkeys-be/main`)

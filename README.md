@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
-[![CI](https://github.com/netresearch/t3x-nr-passkeys-fe/actions/workflows/ci.yml/badge.svg)](https://github.com/netresearch/t3x-nr-passkeys-fe/actions/workflows/ci.yml)
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
+[![CI](https://github.com/lufox-digital/t3x-nr-passkeys-fe/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/t3x-nr-passkeys-fe/actions/workflows/ci.yml)
 [![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen)](https://phpstan.org/)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0)
 [![codecov](https://codecov.io/gh/netresearch/t3x-nr-passkeys-fe/graph/badge.svg)](https://codecov.io/gh/netresearch/t3x-nr-passkeys-fe)
@@ -96,6 +96,6 @@ GPL-2.0-or-later. See [LICENSE](https://www.gnu.org/licenses/gpl-2.0.html).
 
 ## Contributing
 
-Issues and pull requests: [github.com/netresearch/t3x-nr-passkeys-fe](https://github.com/netresearch/t3x-nr-passkeys-fe)
+Issues and pull requests: [github.com/lufox-digital/t3x-nr-passkeys-fe](https://github.com/lufox-digital/t3x-nr-passkeys-fe)
 
 See [AGENTS.md](AGENTS.md) for development setup, code style, and test commands.

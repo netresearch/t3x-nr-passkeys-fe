@@ -4,7 +4,7 @@ import { eidUrl, FE_USER, loginWithPassword, logOut } from './fixtures';
 /**
  * Recovery: the path a user takes when the passkey is gone.
  *
- * Copyright (c) 2025-2026 Netresearch DTT GmbH
+ * Copyright (c) 2025-2026 Lufox Digital GmbH
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 

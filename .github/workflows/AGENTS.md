@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- FOR AI AGENTS - Scoped to .github/workflows/ -->
 <!-- Managed by agent: keep sections and order; edit content, not structure -->
 <!-- Last updated: 2026-08-19 -->
@@ -8,11 +8,11 @@
 
 ## Overview
 
-Call every Netresearch-owned reusable GitHub Actions workflow at `@main`. Never pin it to a commit SHA or version tag, vendor a frozen copy, or add a check that enforces a pin. This applies to nested calls as well.
+Call every Lufox-owned reusable GitHub Actions workflow at `@main`. Never pin it to a commit SHA or version tag, vendor a frozen copy, or add a check that enforces a pin. This applies to nested calls as well.
 
 **Scope:** GitHub Actions CI/CD for `nr_passkeys_fe`. Every workflow is a thin
-caller of a central reusable in `netresearch/typo3-ci-workflows` or
-`netresearch/.github` — action pinning and hardening are maintained there.
+caller of a central reusable in `lufox-digital/typo3-ci-workflows` or
+`lufox-digital/.github` — action pinning and hardening are maintained there.
 `checks.yml` is byte-identical across all t3x extensions (drift-enforced via
 `check-template-drift.yml`); the extension-specific test matrix lives in
 `ci.yml` (intentional drift).
@@ -34,7 +34,7 @@ caller of a central reusable in `netresearch/typo3-ci-workflows` or
 
 ## Build & test pipeline (ci.yml)
 
-`ci.yml` calls `netresearch/typo3-ci-workflows/.github/workflows/ci.yml@main` with:
+`ci.yml` calls `lufox-digital/typo3-ci-workflows/.github/workflows/ci.yml@main` with:
 - PHP 8.2 / 8.3 / 8.4 / 8.5 / 8.6 × TYPO3 `^13.4` / `^14.3`
 - Functional tests enabled against MySQL
 - Coverage upload to Codecov (`CODECOV_TOKEN` secret)
@@ -83,7 +83,7 @@ materialize on merge_group refs). Any job added there MUST also be added to
 ## When stuck
 
 - Reusable inputs/behavior: read the workflow source in
-  `netresearch/typo3-ci-workflows` / `netresearch/.github`
+  `lufox-digital/typo3-ci-workflows` / `lufox-digital/.github`
 - Drift check failing: sync `checks.yml` from the org template, do not hand-edit
 - Merge-queue stuck on a required check: see the gate comment in `checks.yml`
 

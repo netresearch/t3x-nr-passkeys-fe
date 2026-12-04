@@ -2,7 +2,7 @@
 
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 
 // No declare() here — TER requires plain PHP in ext_emconf.php.
@@ -11,9 +11,9 @@ $EM_CONF[$_EXTKEY] = [
     'title' => 'Passkeys Frontend Authentication',
     'description' => 'Passkey-first frontend login for fe_users (WebAuthn/FIDO2): passwordless sign-in with Touch ID, Face ID, YubiKey or Windows Hello.',
     'category' => 'fe',
-    'author' => 'Netresearch DTT GmbH',
+    'author' => 'Lufox Digital GmbH',
     'author_email' => '',
-    'author_company' => 'Netresearch DTT GmbH',
+    'author_company' => 'Lufox Digital GmbH',
     'state' => 'stable',
     'version' => '2.0.1',
     'constraints' => [

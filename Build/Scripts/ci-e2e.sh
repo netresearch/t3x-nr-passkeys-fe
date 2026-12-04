@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # CI wrapper for `runTests.sh -s e2e`.
 #
-# The reusable workflow netresearch/typo3-ci-workflows/.github/workflows/e2e.yml
+# The reusable workflow lufox-digital/typo3-ci-workflows/.github/workflows/e2e.yml
 # calls this with `setup-script: Build/Scripts/ci-e2e.sh` and no arguments. In
 # that mode the script owns the whole pipeline, which here means handing over to
 # the shared runner: it installs the composer dependencies, builds a TYPO3
