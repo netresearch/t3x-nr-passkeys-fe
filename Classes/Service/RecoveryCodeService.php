@@ -215,22 +215,23 @@ final readonly class RecoveryCodeService
             ->executeQuery()
             ->fetchAllAssociative();
 
+        // Pad with dummy rows so password_verify() always runs MAX_CODES times;
+        // a dummy row has uid 0 and can never count as a match.
+        for ($i = count($rows); $i < self::MAX_CODES; ++$i) {
+            $rows[] = ['uid' => 0, 'code_hash' => self::DUMMY_HASH];
+        }
+
         $matched    = false;
         $matchedUid = 0;
-        $realCount  = count($rows);
 
         foreach ($rows as $row) {
             $hash = is_string($row['code_hash'] ?? null) ? $row['code_hash'] : '';
+            $uid  = (int) ($row['uid'] ?? 0);
 
-            if (password_verify($normalised, $hash) && !$matched) {
+            if (password_verify($normalised, $hash) && !$matched && $uid > 0) {
                 $matched    = true;
-                $matchedUid = (int) ($row['uid'] ?? 0);
+                $matchedUid = $uid;
             }
-        }
-
-        // Pad with dummy bcrypt ops so total is always MAX_CODES
-        for ($i = $realCount; $i < self::MAX_CODES; ++$i) {
-            password_verify($normalised, self::DUMMY_HASH);
         }
 
         if ($matched && $feUserUid > 0) {
