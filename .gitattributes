@@ -14,7 +14,6 @@
 /CONTRIBUTING.md export-ignore
 /.ddev export-ignore
 /AGENTS.md export-ignore
-/CLAUDE.md export-ignore
 /GEMINI.md export-ignore
 /SECURITY.md export-ignore
 /codecov.yml export-ignore
@@ -27,4 +26,3 @@
 /Documentation/.editorconfig export-ignore
 # Agent instructions, at every level of the tree.
 AGENTS.md export-ignore
-CLAUDE.md export-ignore
