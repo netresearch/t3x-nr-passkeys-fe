@@ -4,7 +4,7 @@
 [![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen)](https://phpstan.org/)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0)
 [![codecov](https://codecov.io/gh/netresearch/t3x-nr-passkeys-fe/graph/badge.svg)](https://codecov.io/gh/netresearch/t3x-nr-passkeys-fe)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/netresearch/t3x-nr-passkeys-fe/badge)](https://scorecard.dev/viewer/?uri=github.com/netresearch/t3x-nr-passkeys-fe)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lufox-digital/t3x-nr-passkeys-fe/badge)](https://scorecard.dev/viewer/?uri=github.com/lufox-digital/t3x-nr-passkeys-fe)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/12178/badge)](https://www.bestpractices.dev/en/projects/12178)
 [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
 
