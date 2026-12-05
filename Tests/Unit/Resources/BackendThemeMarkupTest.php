@@ -175,7 +175,7 @@ final class BackendThemeMarkupTest extends TestCase
             self::assertInstanceOf(DOMElement::class, $shape);
             self::assertContains(
                 $shape->getAttribute('fill'),
-                ['currentColor', 'var(--nr-icon-accent, #2F99A4)'],
+                ['currentColor', 'var(--lx-icon-accent, #2563EB)'],
                 $file . ' paints a fixed colour',
             );
         }
