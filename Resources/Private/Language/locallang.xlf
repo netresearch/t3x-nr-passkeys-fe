@@ -800,6 +800,16 @@
             </trans-unit>
 
             <!-- ============================================================
+                 Demo page (Resources/Private/Templates/Page/Default.html)
+                 ============================================================ -->
+            <trans-unit id="page.footer.imprint" resname="page.footer.imprint">
+                <source>Imprint</source>
+            </trans-unit>
+            <trans-unit id="page.footer.privacy" resname="page.footer.privacy">
+                <source>Privacy policy</source>
+            </trans-unit>
+
+            <!-- ============================================================
                  Generic / shared
                  ============================================================ -->
             <trans-unit id="error.network" resname="error.network">
