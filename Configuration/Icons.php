@@ -12,8 +12,8 @@ use TYPO3\CMS\Core\Imaging\IconProvider\SvgSpriteIconProvider;
 use TYPO3\CMS\Core\Information\Typo3Version;
 
 // TYPO3 v14 ships a redesigned backend with light/dark mode: use the flat,
-// three-color mark (currentColor + teal accent) that adapts via currentColor.
-// v13 uses the colored (teal tile) variant that matches the classic module menu.
+// three-color mark (currentColor + Lufox blue accent) that adapts via currentColor.
+// v13 uses the colored (blue Lufox tile) variant that matches the classic module menu.
 //
 // Record and plugin icons are sprite icons, the way core registers its own:
 // their default markup is <svg><use>, which inherits currentColor, so the
