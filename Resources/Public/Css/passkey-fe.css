@@ -8,7 +8,7 @@
  *
  * BEM-based styles for passkey plugin components.
  * All classes use the .nr-passkeys-fe- prefix.
- * Brand colors: #2F99A4 (primary), #585961 (text), #CCCDCC (grey).
+ * Brand colors (Lufox): #2563EB (primary), #15171C (text), #5F626A (secondary text), #CCCDCC (grey).
  * Font: system fonts only.
  */
 
@@ -17,11 +17,11 @@
    ============================================================ */
 
 :root {
-  --nr-passkeys-fe-primary: #2F99A4;
-  --nr-passkeys-fe-primary-hover: #267d86;
-  --nr-passkeys-fe-primary-focus: rgba(47, 153, 164, 0.25);
-  --nr-passkeys-fe-text: #585961;
-  --nr-passkeys-fe-text-light: #636469;
+  --nr-passkeys-fe-primary: #2563EB;
+  --nr-passkeys-fe-primary-hover: #15171C;
+  --nr-passkeys-fe-primary-focus: rgba(37, 99, 235, 0.25);
+  --nr-passkeys-fe-text: #15171C;
+  --nr-passkeys-fe-text-light: #5F626A;
   --nr-passkeys-fe-grey: #CCCDCC;
   --nr-passkeys-fe-grey-light: #f5f5f5;
   --nr-passkeys-fe-border: #dee2e6;

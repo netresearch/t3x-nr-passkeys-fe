@@ -31,46 +31,60 @@ $prUrl = $githubUrl && $prNumber ? $githubUrl . '/pull/' . $prNumber : null;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EXT:nr_passkeys_fe - Dev Environment</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --nr-primary: #2F99A4;
-            --nr-accent: #FF4D00;
-            --nr-text: #585961;
-            --nr-grey: #CCCDCC;
-            --nr-bg: #f7f8f8;
+            --lx-surface-100: #F5F3EE;
+            --lx-surface-000: #FFFFFF;
+            --lx-surface-inverse: #15171C;
+            --lx-ink: #15171C;
+            --lx-ink-muted: #3D4048;
+            --lx-ink-subtle: #5F626A;
+            --lx-ink-subtle-dark: #9A9DA4;
+            --lx-line: #15171C1F;
+            --lx-brand-blue: #2563EB;
+            --lx-brand-blue-light: #60A5FA;
+            --lx-on-blue: #FFFFFF;
+            --lx-focus-ring: #2563EB;
+            --lx-font-display: Manrope, "Helvetica Neue", Arial, sans-serif;
+            --lx-font-text: "IBM Plex Sans", system-ui, sans-serif;
+            --lx-font-mono: "IBM Plex Mono", ui-monospace, monospace;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Open Sans', sans-serif; max-width: 960px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: var(--nr-text); background: var(--nr-bg); }
-        h1, h2, h3 { font-family: 'Raleway', sans-serif; }
-        .header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; border-bottom: 3px solid var(--nr-primary); padding-bottom: 16px; }
-        .header svg { width: 48px; height: 48px; flex-shrink: 0; }
-        .header h1 { color: var(--nr-primary); font-size: 1.6em; font-weight: 700; }
-        .git-info { font-size: 0.85em; color: var(--nr-text); margin-bottom: 28px; padding: 8px 12px; background: #fff; border-radius: 4px; border-left: 3px solid var(--nr-grey); }
-        .git-info a { color: var(--nr-primary); text-decoration: none; font-weight: 600; }
-        .git-info a:hover { text-decoration: underline; }
-        .git-info .sep { margin: 0 8px; color: var(--nr-grey); }
-        .container { background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
-        .card { background: var(--nr-bg); border-left: 4px solid var(--nr-primary); padding: 20px; margin: 16px 0; border-radius: 0 6px 6px 0; }
-        .card h3 { color: var(--nr-primary); margin-bottom: 8px; font-size: 1.1em; }
-        a { color: var(--nr-primary); text-decoration: none; font-weight: 600; }
+        body { font-family: var(--lx-font-text); line-height: 1.6; color: var(--lx-ink); background: var(--lx-surface-100); -webkit-font-smoothing: antialiased; }
+        h1, h2, h3 { font-family: var(--lx-font-display); color: var(--lx-ink); }
+        .page { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+        .header { margin-bottom: 24px; }
+        .header .logo { display: block; height: 32px; width: auto; margin-bottom: 24px; }
+        .header h1 { font-size: 1.6em; font-weight: 800; letter-spacing: -.02em; }
+        .git-info { font-size: 0.85em; color: var(--lx-ink-muted); margin-bottom: 28px; padding: 8px 12px; background: var(--lx-surface-000); border-radius: 4px; }
+        .git-info .sep { margin: 0 8px; color: var(--lx-ink-subtle); }
+        .card { background: var(--lx-surface-000); padding: 24px; margin: 16px 0; border-radius: 4px; }
+        .card h3 { margin-bottom: 8px; font-size: 1.15em; font-weight: 700; letter-spacing: -.01em; }
+        a { color: var(--lx-brand-blue); text-decoration: none; font-weight: 600; }
         a:hover { text-decoration: underline; }
-        code { background: #eef5f6; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; color: var(--nr-text); }
+        a:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
+        code { font-family: var(--lx-font-mono); background: var(--lx-surface-100); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; color: var(--lx-ink); }
         .links { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
-        .btn { display: inline-block; padding: 10px 20px; background: var(--nr-primary); color: #fff !important; border-radius: 4px; text-decoration: none !important; font-weight: 600; transition: background 0.2s; font-size: 0.95em; }
-        .btn:hover { background: #257d86; }
-        .btn-accent { background: var(--nr-accent); }
-        .btn-accent:hover { background: #d94200; }
+        .btn { display: inline-block; min-height: 44px; padding: 10px 20px; background: var(--lx-brand-blue); color: var(--lx-on-blue) !important; border-radius: 4px; text-decoration: none !important; font-weight: 600; font-size: 0.95em; transition: background-color .2s ease, color .2s ease; }
+        .btn:hover { background: var(--lx-surface-inverse); }
+        .btn-dark { background: var(--lx-surface-inverse); }
+        .btn-dark:hover { background: var(--lx-brand-blue); }
         ul { list-style: none; padding: 0; }
         li { padding: 4px 0; }
-        .footer { margin-top: 32px; text-align: center; font-size: 0.85em; color: var(--nr-grey); }
-        .footer a { color: var(--nr-text); font-weight: 400; }
+        .footer { background: var(--lx-surface-inverse); color: var(--lx-ink-subtle-dark); font-size: 0.85em; }
+        .footer .page { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 32px; padding-bottom: 32px; }
+        .footer .logo { display: block; height: 24px; width: auto; margin-right: auto; }
+        .footer a { color: var(--lx-ink-subtle-dark); font-weight: 400; }
+        .footer a:hover { color: var(--lx-brand-blue-light); }
+        .footer a:focus-visible { outline-color: var(--lx-brand-blue-light); }
+        @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="page">
         <div class="header">
-            <svg viewBox="-75 -75 440 440" xmlns="http://www.w3.org/2000/svg"><g><path fill="#2999a4" d="M209.6,0V31.62h32.77a26.38,26.38,0,0,1,26.44,26.43V242a26.38,26.38,0,0,1-26.44,26.44H209.6V300h47.93a42.77,42.77,0,0,0,42.86-42.86V42.89A42.76,42.76,0,0,0,257.53,0ZM43.25,0A42.76,42.76,0,0,0,.39,42.89V257.18A42.76,42.76,0,0,0,43.25,300H91.18V268.46H58.4A26.38,26.38,0,0,1,32,242v-184A26.37,26.37,0,0,1,58.4,31.62H91.18V0Z" transform="translate(-0.39 -0.04)"/><path fill="#595a62" d="M221.44,120.41c0-34.48-13.94-57.82-48.93-57.82-26.62,0-48.54,7.74-64.17,26.56l-.7-22.06-28.31.06V232.94h31.59V124.69c7.14-18.38,32.14-34.8,53-34.5,27.38.4,25.2,26.24,26,45.81v96.94h31.58" transform="translate(-0.39 -0.04)"/></g></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="logo" width="1340" height="335" role="img" aria-label="Lufox" viewBox="134.3 94.6 1340.4 335.4"><path fill="#000000" d="M220.4742,401.2969l32.4265,27.209c1.0806.9067,2.4461,1.4037,3.8567,1.4037h44.1891c1.4106,0,2.7761-.497,3.8567-1.4037l112.4702-94.3735c2.1456-1.8003.8725-5.2981-1.9284-5.2981h-111.8068c-1.4106,0-2.7761.497-3.8567,1.4037l-79.2073,66.4626c-1.4289,1.1989-1.4289,3.3973,0,4.5963h0Z"></path><path fill="#2563EB" d="M423.4276,97.6833c0-2.5488-2.9774-3.9365-4.9293-2.2974l-111.5565,93.6793c-1.0808.9077-2.4471,1.4052-3.8585,1.4052h-48.4146c-1.4114,0-2.7776-.4976-3.8585-1.4052l-111.5565-93.6793c-1.9519-1.6391-4.9293-.2515-4.9293,2.2974v228.5812c0,1.7736.7847,3.4562,2.1433,4.5963l57.9059,48.5887c1.1152.9359,2.7415.9359,3.8567,0l194.6676-163.345h-.0319l28.486-23.9026c1.3425-1.1264,2.0772-2.89,2.0752-4.9809l-.0172-17.6837h.0172v-71.854h.0004,0Z"></path><path fill="#000000" d="M557.3377,398.7805V132.1619h50.361v219.5899h114.7947v47.0287h-165.1559.0002Z"></path><path fill="#000000" d="M818.4426,399.3166c-15.0308,0-27.2824-2.5822-36.7484-7.7412-9.4708-5.1578-16.8384-11.6996-22.103-19.6204-5.268-7.9197-9.0263-16.1699-11.2731-24.7509-2.2499-8.5784-3.6119-16.4083-4.0832-23.4905-.4744-7.0798-.7101-12.2401-.7101-15.4805v-109.0837h48.9995v91.803c0,4.4416.2363,10.1117.7089,17.0111.4727,6.9019,1.9545,13.8319,4.4383,20.7906,2.4862,6.9612,6.5394,12.7805,12.1616,17.4603,5.6197,4.68,13.5821,7.0197,23.8792,7.0197,4.1403,0,8.5787-.6576,13.3144-1.9792,4.7313-1.3192,9.1695-3.8711,13.315-7.6513,4.1403-3.7802,7.5437-9.3597,10.2071-16.7403s3.994-17.069,3.994-29.0702l27.6958,13.3201c0,15.362-3.0796,29.7622-9.231,43.2015-6.1566,13.4407-15.4185,24.3004-27.7858,32.5808-12.3672,8.2802-27.9597,12.421-46.779,12.421v.0004h-.0002v-.0003h0ZM880.5786,399.2774v-66.1793h-6.0359v-133.4662h48.6444v199.6454h-42.6085Z"></path><path fill="#000000" d="M955.7965,239.0457v-38.8814h128.1254v38.8814h-128.1254ZM989.9674,398.7805v-195.6664c0-4.9697.1198-10.6071.3643-16.912.2408-6.3022,1.2418-12.667,3.0005-19.0943,1.7561-6.4239,5.0001-12.2429,9.7277-17.4573,6.0617-6.7877,12.6387-11.4245,19.7316-13.9107,7.0916-2.4837,13.97-3.8189,20.6393-4.0009,6.6653-.1816,12.3652-.273,17.093-.273h24.3672v40.0066h-22.5481c-7.7596,0-13.5201,1.9719-17.2758,5.9103-3.7596,3.9404-5.6379,8.6372-5.6379,14.093v207.3046h-49.4619Z"></path><path fill="#000000" d="M1185.7528,399.1749c-18.4122,0-34.5631-4.2092-48.4554-12.6227-13.8934-8.4146-24.7107-20.0291-32.4452-34.8444-7.7385-14.8117-11.6064-31.8438-11.6064-51.0972,0-19.4806,3.9525-36.6295,11.8601-51.4443,7.9052-14.8117,18.8069-26.3704,32.6991-34.6706,13.8934-8.3002,29.8752-12.4506,47.948-12.4506,18.4097,0,34.5902,4.2099,48.5411,12.6232,13.9486,8.4166,24.8208,20.0323,32.6144,34.8439,7.7936,14.8148,11.691,31.8474,11.691,51.0984,0,19.3673-3.9268,36.4581-11.7756,51.271-7.8512,14.8141-18.7505,26.3999-32.6991,34.757-13.951,8.3572-30.0739,12.5363-48.3719,12.5363h0ZM1185.7528,355.2527c14.7955,0,25.8381-5.1011,33.123-15.3033s10.9287-23.314,10.9287-39.339c0-16.6004-3.7014-29.8559-11.0978-39.7724-7.3989-9.9132-18.3829-14.8711-32.954-14.8711-10.0535,0-18.2982,2.3073-24.7365,6.9168-6.438,4.6127-11.2106,11.0102-14.3162,19.1948-3.1082,8.1864-4.6597,17.6974-4.6597,28.5319,0,16.7168,3.699,30.0012,11.0978,39.8581,7.3966,9.8557,18.2688,14.7842,32.6144,14.7842h.0002-.0001Z"></path><path fill="#000000" d="M1276.3661,398.7805l70.4316-100.4114-68.9718-98.2048h58.3899l39.4117,58.8492,38.6832-58.8492h58.3899l-68.9731,98.205,70.7974,100.4114h-58.3885l-40.5087-61.0568-40.8717,61.0568h-58.3899v-.0002Z"></path></svg>
             <h1>EXT:nr_passkeys_fe</h1>
         </div>
         <?php if ($gitBranch !== 'unknown' || $prNumber): ?>
@@ -120,13 +134,18 @@ $prUrl = $githubUrl && $prNumber ? $githubUrl . '/pull/' . $prNumber : null;
         <div class="card">
             <h3>Documentation</h3>
             <div class="links">
-                <a href="https://docs.nr-passkeys-fe.ddev.site/" class="btn btn-accent">View Docs</a>
+                <a href="https://docs.nr-passkeys-fe.ddev.site/" class="btn btn-dark">View Docs</a>
             </div>
         </div>
-    </div>
-    <div class="footer">
-        <a href="https://www.lufox.de/">Lufox Digital GmbH</a>
-    </div>
+    </main>
+    <footer class="footer">
+        <div class="page">
+            <svg xmlns="http://www.w3.org/2000/svg" class="logo" width="1340" height="335" role="img" aria-label="Lufox" viewBox="134.3 94.6 1340.4 335.4"><path fill="#FFFFFF" d="M220.4742,401.2969l32.4265,27.209c1.0806.9067,2.4461,1.4037,3.8567,1.4037h44.1891c1.4106,0,2.7761-.497,3.8567-1.4037l112.4702-94.3735c2.1456-1.8003.8725-5.2981-1.9284-5.2981h-111.8068c-1.4106,0-2.7761.497-3.8567,1.4037l-79.2073,66.4626c-1.4289,1.1989-1.4289,3.3973,0,4.5963h0Z"></path><path fill="#2563EB" d="M423.4276,97.6833c0-2.5488-2.9774-3.9365-4.9293-2.2974l-111.5565,93.6793c-1.0808.9077-2.4471,1.4052-3.8585,1.4052h-48.4146c-1.4114,0-2.7776-.4976-3.8585-1.4052l-111.5565-93.6793c-1.9519-1.6391-4.9293-.2515-4.9293,2.2974v228.5812c0,1.7736.7847,3.4562,2.1433,4.5963l57.9059,48.5887c1.1152.9359,2.7415.9359,3.8567,0l194.6676-163.345h-.0319l28.486-23.9026c1.3425-1.1264,2.0772-2.89,2.0752-4.9809l-.0172-17.6837h.0172v-71.854h.0004Z"></path><path fill="#FFFFFF" d="M557.3377,398.7805V132.1619h50.361v219.5899h114.7947v47.0287h-165.1559.0002Z"></path><path fill="#FFFFFF" d="M818.4426,399.3166c-15.0308,0-27.2824-2.5822-36.7484-7.7412-9.4708-5.1578-16.8384-11.6996-22.103-19.6204-5.268-7.9197-9.0263-16.1699-11.2731-24.7509-2.2499-8.5784-3.6119-16.4083-4.0832-23.4905-.4744-7.0798-.7101-12.2401-.7101-15.4805v-109.0837h48.9995v91.803c0,4.4416.2363,10.1117.7089,17.0111.4727,6.9019,1.9545,13.8319,4.4383,20.7906,2.4862,6.9612,6.5394,12.7805,12.1616,17.4603,5.6197,4.68,13.5821,7.0197,23.8792,7.0197,4.1403,0,8.5787-.6576,13.3144-1.9792,4.7313-1.3192,9.1695-3.8711,13.315-7.6513,4.1403-3.7802,7.5437-9.3597,10.2071-16.7403s3.994-17.069,3.994-29.0702l27.6958,13.3201c0,15.362-3.0796,29.7622-9.231,43.2015-6.1566,13.4407-15.4185,24.3004-27.7858,32.5808-12.3672,8.2802-27.9597,12.421-46.779,12.421v.0004h-.0002v-.0003ZM880.5786,399.2774v-66.1793h-6.0359v-133.4662h48.6444v199.6454h-42.6085Z"></path><path fill="#FFFFFF" d="M955.7965,239.0457v-38.8814h128.1254v38.8814h-128.1254ZM989.9674,398.7805v-195.6664c0-4.9697.1198-10.6071.3643-16.912.2408-6.3022,1.2418-12.667,3.0005-19.0943,1.7561-6.4239,5.0001-12.2429,9.7277-17.4573,6.0617-6.7877,12.6387-11.4245,19.7316-13.9107,7.0916-2.4837,13.97-3.8189,20.6393-4.0009,6.6653-.1816,12.3652-.273,17.093-.273h24.3672v40.0066h-22.5481c-7.7596,0-13.5201,1.9719-17.2758,5.9103-3.7596,3.9404-5.6379,8.6372-5.6379,14.093v207.3046h-49.4619Z"></path><path fill="#FFFFFF" d="M1185.7528,399.1749c-18.4122,0-34.5631-4.2092-48.4554-12.6227-13.8934-8.4146-24.7107-20.0291-32.4452-34.8444-7.7385-14.8117-11.6064-31.8438-11.6064-51.0972,0-19.4806,3.9525-36.6295,11.8601-51.4443,7.9052-14.8117,18.8069-26.3704,32.6991-34.6706,13.8934-8.3002,29.8752-12.4506,47.948-12.4506,18.4097,0,34.5902,4.2099,48.5411,12.6232,13.9486,8.4166,24.8208,20.0323,32.6144,34.8439,7.7936,14.8148,11.691,31.8474,11.691,51.0984,0,19.3673-3.9268,36.4581-11.7756,51.271-7.8512,14.8141-18.7505,26.3999-32.6991,34.757-13.951,8.3572-30.0739,12.5363-48.3719,12.5363h0ZM1185.7528,355.2527c14.7955,0,25.8381-5.1011,33.123-15.3033s10.9287-23.314,10.9287-39.339c0-16.6004-3.7014-29.8559-11.0978-39.7724-7.3989-9.9132-18.3829-14.8711-32.954-14.8711-10.0535,0-18.2982,2.3073-24.7365,6.9168-6.438,4.6127-11.2106,11.0102-14.3162,19.1948-3.1082,8.1864-4.6597,17.6974-4.6597,28.5319,0,16.7168,3.699,30.0012,11.0978,39.8581,7.3966,9.8557,18.2688,14.7842,32.6144,14.7842h.0002-.0001Z"></path><path fill="#FFFFFF" d="M1276.3661,398.7805l70.4316-100.4114-68.9718-98.2048h58.3899l39.4117,58.8492,38.6832-58.8492h58.3899l-68.9731,98.205,70.7974,100.4114h-58.3885l-40.5087-61.0568-40.8717,61.0568h-58.3899v-.0002Z"></path></svg>
+            <span>&copy; <?= date('Y') ?> <a href="https://www.lufox.de/">Lufox Digital GmbH</a></span>
+            <a href="https://www.lufox.de/impressum/">Impressum</a>
+            <a href="https://www.lufox.de/datenschutz/">Datenschutz</a>
+        </div>
+    </footer>
 </body>
 </html>
 PHPEOF
